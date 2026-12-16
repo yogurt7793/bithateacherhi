@@ -10,7 +10,15 @@ from core.analysis import chart, line, motion, save as save_rows
 setup()
 page='Bio'
 def save(rows): return save_rows(rows,page)
-eco=False;st.header('05 / Eco Separation Lab' if eco else '03 / Bio Separation Lab')
+eco=False;
+st.header('05 / Eco Separation Lab' if eco else '03 / Bio Separation Lab')
+with st.expander("EXPERIMENT GUIDE / 실험 활동 안내", expanded=True):
+    st.markdown('**탐구 목표**  \n세포의 크기·밀도·압축률 차이가 비접촉 분리 가능성에 미치는 영향을 비교한다.')
+    st.markdown('**핵심 원리**  \n음향영동은 세포와 매질의 밀도·압축률 차이에 의존한다. 자기영동은 자기감수율 차이를 이용하며 자성유체 등의 매질이 필요하다. 세포의 생리적 상태에 따른 물성 변화도 이동에 영향을 줄 수 있다.')
+    st.markdown('**변수 및 조작 방법**  \nParticles: 비교 대상 / Method: 음향 또는 자기영동 / Duration: 모형 시간 / 각 입자 펼침 메뉴: 반지름·밀도·압축률·Δχ / Medium density 및 compressibility: 매질 물성')
+    st.markdown('**추천 탐구 활동**  \n적혈구와 백혈구를 선택하고 기본 조건에서 Play를 누른다. 두 입자의 반지름을 같게 설정하여 물성 차이만 비교한 뒤 반지름을 바꿔 크기 효과를 확인한다. 자기영동으로 전환하여 비교하고 저장한다.')
+    st.markdown('**결과 해석**  \nPeak speed 그래프는 최대 속력 비교이며 표의 displacement는 설정 시간 동안의 이동 거리(부호 포함)이다. 같은 마디로 이동하더라도 도달 속도가 다를 수 있다.')
+    st.markdown('**모형의 한계**  \n프리셋은 예시값이다. 적혈구는 비구형이며 실제 혈액 세포는 등장성 매질과 생존성 검증이 필요하다. 분리율은 계산하지 않는다.')
 st.write('가상 하천 시료의 미세조류와 미세플라스틱 비교' if eco else '세포의 크기와 물성에 따른 선택적 분리 가능성 탐색')
 st.caption('프리셋은 검증 전 예시값이며 세포는 등가 구형으로 근사합니다. 실제 세포에는 적절한 등장성 매질이 필요합니다.')
 names=st.multiselect('Particles',list(PRESETS),default=['Microalgae','Polystyrene'] if eco else ['Red blood cell','White blood cell','Microalgae'])
