@@ -10,7 +10,15 @@ from core.analysis import chart, line, motion, save as save_rows
 setup()
 page='Pharmacy'
 def save(rows): return save_rows(rows,page)
-st.header('04 / Pharmaceutical Lab');st.write('음파 부양은 용기 표면과의 접촉을 줄여 표면에 의한 불균일 핵생성 가능성을 낮출 수 있다. 무정형은 장거리 규칙성이 낮으며 일부 약물에서 용출 개선 가능성이 있지만 안정성 문제가 있다.')
+st.header('04 / Pharmaceutical Lab')
+with st.expander("EXPERIMENT GUIDE / 실험 활동 안내", expanded=True):
+    st.markdown('**탐구 목표**  \n음파 부양이 약물의 결정화 환경에 미치는 영향과 무정형 구조의 장단점을 이해한다.')
+    st.markdown('**핵심 원리**  \n결정질은 장거리 규칙성이 있고 무정형은 장거리 규칙성이 부족하다. 용기 표면은 불균일 핵생성 경로를 제공할 수 있다. 비접촉 부양은 그 경로를 줄일 수 있으나 결정화를 반드시 막지는 않는다.')
+    st.markdown('**변수 및 조작 방법**  \nEnvironment: 용기 접촉 또는 비접촉 부양 환경 선택 / Crystalline·Amorphous: 구조 비교 그림')
+    st.markdown('**추천 탐구 활동**  \n두 구조의 배열을 비교한다. Container contact와 Containerless levitation을 번갈아 선택하여 핵생성 경로의 차이를 설명한다. 무정형 약물의 용출 개선 가능성과 재결정화 위험을 함께 정리한다.')
+    st.markdown('**결과 해석**  \n무정형은 일부 약물에서 용출 또는 겉보기 용해도 개선에 유리할 수 있지만 안정성이 낮아질 수 있다. 부양 자체가 무정형화를 보장하지 않는다.')
+    st.markdown('**모형의 한계**  \n그림은 개념 모형이며 분자 동역학, 핵생성 속도, 실제 용해도 계산은 수행하지 않는다. 이 페이지에는 수치 결과 저장 기능이 없다.')
+st.write('음파 부양은 용기 표면과의 접촉을 줄여 표면에 의한 불균일 핵생성 가능성을 낮출 수 있다. 무정형은 장거리 규칙성이 낮으며 일부 약물에서 용출 개선 가능성이 있지만 안정성 문제가 있다.')
 a,b=st.columns(2);rng=np.random.default_rng(42);x,y=np.meshgrid(np.arange(8),np.arange(8))
 for col,title,xx,yy in [(a,'Crystalline',x.ravel(),y.ravel()),(b,'Amorphous',rng.uniform(0,7,64),rng.uniform(0,7,64))]:
     with col:
