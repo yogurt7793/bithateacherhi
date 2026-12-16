@@ -1,5 +1,5 @@
-name,radius_um,density_kg_m3,compressibility_TPa_inv,delta_chi,status
-Red blood cell,3,1092,348,-0.0001,illustrative
-White blood cell,6,1060,380,-0.0001,illustrative
-Microalgae,5.6,1030,410,-0.0001,illustrative
-Polystyrene,5,1050,249,-0.0001,illustrative
+name,radius_um,density_kg_m3,compressibility_TPa_inv,delta_chi,status,source
+Red blood cell,3,1092,348,-0.0001,illustrative,Unverified model assumption
+White blood cell,6,1060,380,-0.0001,illustrative,Unverified model assumption
+Microalgae,5.6,1030,410,-0.0001,illustrative,Unverified model assumption
+Polystyrene,5,1050,249,-0.0001,illustrative,Unverified model assumption
