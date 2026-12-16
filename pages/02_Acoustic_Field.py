@@ -28,4 +28,13 @@ if medium=='Air':
     fig=go.Figure(go.Scatter(x=[0]*4,y=(np.arange(4)+.5)*d*1000,mode='markers',marker=dict(size=18,color='#e8b56b')));fig.update_layout(yaxis_title='Height (mm)',xaxis=dict(visible=False,range=[-1,1]));chart(fig)
 else:
     r=st.slider('Particle radius (µm)',1.,15.,5.);phi=st.slider('Acoustic contrast factor',-.3,.3,.1,.01);E=st.slider('Energy density (J/m³)',0.,30.,10.);v=float(acoustic(r,phi,f*1000,E,.001));st.metric('Peak signed velocity (µm/s)',f'{v:.2f}');st.write('양의 대조인자는 음압 마디, 음의 대조인자는 음압 배로 이동한다.')
-save([dict(module='Acoustic',medium=medium,frequency_kHz=f,node_spacing_mm=d*1000)])
+    st.write('현재 조건에서 ' + ('음압 마디 방향으로 이동합니다.' if v>0 else '음압 배 방향으로 이동합니다.' if v<0 else '음향 복사력에 의한 이동이 없습니다.'))
+    st.caption('표시값은 부호 있는 최대 속도 계수이며 순간속도는 위치에 따라 달라집니다.')
+if medium=='Air':
+    st.markdown('**부양 평형 개념:** ↑ 음향 복사력 / ↓ 중력. 두 힘이 균형을 이루고 총 퍼텐셜이 극소인 위치에서 안정화됩니다. 실제 평형 높이는 계산하지 않습니다.')
+row=dict(module='Acoustic',medium=medium,frequency_MHz=f/1000,node_spacing_mm=d*1000)
+if medium=='Water':
+    row.update(method='Acoustic',particle='Custom',radius=r,phi=phi,energy=E,eta=.001,velocity=v)
+st.subheader('Research insight / 탐구 결과')
+st.write(f'현재 마디 간격은 {d*1000:.3f} mm이며, 같은 매질에서 진동수를 두 배로 하면 {d*500:.3f} mm가 됩니다.')
+save([row])
