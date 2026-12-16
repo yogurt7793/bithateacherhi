@@ -1,0 +1,37 @@
+import streamlit as st
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+from core.theme import setup
+from core.magnetic import magnetic
+from core.acoustic import contrast, acoustic
+from core.particles import PRESETS, particle_editor
+from core.analysis import chart, line, motion, save as save_rows
+setup()
+page='Eco'
+def save(rows): return save_rows(rows,page)
+eco=True;st.header('05 / Eco Separation Lab' if eco else '03 / Bio Separation Lab')
+st.write('가상 하천 시료의 미세조류와 미세플라스틱 비교' if eco else '세포의 크기와 물성에 따른 선택적 분리 가능성 탐색')
+st.caption('프리셋은 검증 전 예시값이며 세포는 등가 구형으로 근사합니다. 실제 세포에는 적절한 등장성 매질이 필요합니다.')
+names=st.multiselect('Particles',list(PRESETS),default=['Microalgae','Polystyrene'] if eco else ['Red blood cell','White blood cell','Microalgae'])
+method=st.radio('Method',['Acoustic','Magnetic'],horizontal=True);eta=st.number_input('Viscosity (Pa·s)',.0001,.1,.001,format='%.5f');duration=st.slider('Duration (s)',1.,20.,5.);t=np.linspace(0,duration,81);rows=[];paths=[]
+if method=='Acoustic':
+    f=st.slider('Frequency (MHz)',.2,3.,2.);E=st.slider('Energy density (J/m³)',0.,30.,10.);rm=st.number_input('Medium density',800.,1500.,1000.);km=st.number_input('Medium compressibility (TPa⁻¹)',200.,700.,450.);k=2*np.pi*f*1e6/1480;span=1480/(2*f*1e6)*1e6
+else:g=st.slider('Gradient of B² (T²/m)',0.,5.,1.);span=1000.;st.caption('자성유체 등 자기감수율 차이를 제공하는 매질을 가정합니다.')
+for i,n in enumerate(names):
+    with st.expander(n,expanded=True):r,rho,kap,chi=particle_editor(n,str(i)+n+page)
+    if method=='Acoustic':
+        phi=contrast(rho,kap,rm,km);v=float(acoustic(r,phi,f*1e6,E,eta));p=[span*.25]
+        # dx/dt = v sin(2kx); pressure node at span/2.
+        for dt in np.diff(t):
+            # substep for stability near node
+            steps=max(1,int(abs(v)*dt/max(span*.02,1e-9))+1);x=p[-1]
+            for _ in range(steps):x+=v*np.sin(2*k*x*1e-6)*dt/steps
+            p.append(x)
+        row=dict(phi=phi,frequency_MHz=f,energy=E,medium_density=rm,medium_compressibility=km)
+    else:
+        v=float(magnetic(r,chi,g,eta));p=np.clip(span*.5+v*t,0,span);row=dict(chi=chi,gradient=g)
+    paths.append(p);rows.append(dict(module='Eco' if eco else 'Bio',method=method,particle=n,radius=r,density=rho,compressibility=kap,eta=eta,duration=duration,velocity=v,displacement=float(p[-1]-p[0]),**row))
+if rows:
+    motion(names,paths,t,[0,span]);df=pd.DataFrame(rows);st.dataframe(df,use_container_width=True);fig=go.Figure(go.Bar(x=names,y=[abs(r['velocity']) for r in rows],marker_color='#65d9c3'));fig.update_layout(yaxis_title='Peak speed (µm/s)');chart(fig);save(rows)
+    st.caption('속도 차이는 분리 가능성의 지표일 뿐입니다. 같은 포획 위치에 도달할 수 있으며 실제 분리율은 계산하지 않습니다.')
