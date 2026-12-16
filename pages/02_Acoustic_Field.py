@@ -10,7 +10,15 @@ from core.analysis import chart, line, motion, save as save_rows
 setup()
 page='Acoustic'
 def save(rows): return save_rows(rows,page)
-st.header('02 / Acoustic Field Lab');medium=st.radio('Medium',['Air','Water'],horizontal=True);c=343 if medium=='Air' else 1480
+st.header('02 / Acoustic Field Lab')
+with st.expander("EXPERIMENT GUIDE / 실험 활동 안내", expanded=True):
+    st.markdown('**탐구 목표**  \n정상파의 진동수와 매질에 따른 마디 간격을 비교하고 공기 중 부양과 수중 음향영동을 구분한다.')
+    st.markdown('**핵심 원리**  \n정상파의 이웃한 음압 마디 간격은 d=c/(2f)이다. 공기 중 부양은 중력과 음향력이 균형을 이루는 안정 위치에서 발생한다. 수중에서는 음향 대조인자에 따라 마디 또는 배로 이동한다.')
+    st.markdown('**변수 및 조작 방법**  \nMedium: 공기/물 / Frequency: 진동수(kHz) / Particle radius: 반지름 / Acoustic contrast factor: 음향 대조인자 / Energy density: 음향 에너지 밀도')
+    st.markdown('**추천 탐구 활동**  \n공기에서 20→40 kHz, 물에서 1000→2000 kHz로 바꾸고 마디 간격을 기록한다. 물에서 대조인자 +0.1과 −0.1, 에너지 밀도 0과 10을 비교한다.')
+    st.markdown('**결과 해석**  \n진동수가 두 배이면 마디 간격은 절반이다. 공기 40 kHz에서 약 4.29 mm, 물 2000 kHz에서 0.37 mm를 확인한다. 수중 표시 속도는 위치에 따른 최대 속도의 부호 있는 계수이며 실제 순간속도는 위치에 따라 다르다.')
+    st.markdown('**모형의 한계**  \n공기 부양 그림은 개념적 마디 위치이며 중력을 포함한 평형 계산은 아니다. 물의 음속은 1480 m/s로 고정한다.')
+medium=st.radio('Medium',['Air','Water'],horizontal=True);c=343 if medium=='Air' else 1480
 f=st.slider('Frequency (kHz)',20,100,40) if medium=='Air' else st.slider('Frequency (kHz)',100,3000,2000,100)
 d=c/(2*f*1000);st.metric('Node spacing (mm)',f'{d*1000:.3f}');x=np.linspace(0,4*d,600);fig=go.Figure(go.Scatter(x=x*1000,y=np.cos(np.pi*x/d),line=dict(color='#65d9c3')))
 for n in np.arange(.5,4,.999999):fig.add_vline(x=n*d*1000,line_dash='dot',line_color='#e8b56b')
