@@ -24,3 +24,13 @@ for col,title,xx,yy in [(a,'Crystalline',x.ravel(),y.ravel()),(b,'Amorphous',rng
     with col:
         st.subheader(title);fig=go.Figure(go.Scatter(x=xx,y=yy,mode='markers',marker=dict(size=10,color='#65d9c3')));fig.update_layout(xaxis=dict(visible=False,range=[-1,8]),yaxis=dict(visible=False,range=[-1,8],scaleanchor='x'));chart(fig)
 contact=st.radio('Environment',['Container contact','Containerless levitation']);st.info('용기 표면이 핵생성 경로를 제공할 수 있습니다.' if contact=='Container contact' else '용기 표면에 의한 핵생성 경로를 줄일 수 있으나 결정화를 완전히 방지하지는 않습니다.');st.caption('구조 그림은 개념 모형입니다. 실제 분자 구조, 결정화 속도 또는 용해도를 예측하지 않습니다.')
+
+st.subheader('Research insight / 핵생성 경로 비교')
+steps=['용기 표면 접촉','표면에 의한 불균일 핵생성 경로 존재','결정 성장 가능'] if contact=='Container contact' else ['음파 부양으로 용기 접촉 제거','용기 표면 핵생성 경로 감소 가능','무정형 형성에 유리할 수 있음']
+fig=go.Figure()
+for i,label in enumerate(steps):
+    fig.add_annotation(x=.5,y=2-i,text=label,showarrow=False,bgcolor='#123c40',bordercolor='#65d9c3',borderpad=8,font=dict(size=14))
+    if i<2: fig.add_annotation(x=.5,y=1.5-i,text='↓',showarrow=False,font=dict(size=24,color='#65d9c3'))
+fig.update_layout(xaxis=dict(visible=False,range=[0,1]),yaxis=dict(visible=False,range=[-.5,2.5]));chart(fig)
+st.write('무정형 약물은 일부 조건에서 용출 및 겉보기 용해도 개선에 유리하지만 재결정화 위험이 있습니다. 온도, 냉각 속도, 조성도 중요합니다.')
+st.caption('개념적 인과관계이며 핵생성 확률이나 실제 약물 성능을 계산하지 않습니다.')
