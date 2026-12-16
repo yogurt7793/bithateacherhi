@@ -19,4 +19,4 @@ def motion(names,paths,t,span):
 
 def save(rows, page):
     if st.button('실험 결과 저장',key='save_'+page):
-        st.session_state.runs.extend(rows);st.success('현재 세션에 저장했습니다.')
+        st.session_state.setdefault('runs', []).extend(rows);st.success('현재 세션에 저장했습니다.')
